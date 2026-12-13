@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reframe — AI Copy Tuned for Every Platform</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f6f7fb;
+            --card: #ffffff;
+            --ink: #111320;
+            --muted: #5b6070;
+            --line: #e6e8f1;
+            --accent: #5a4bff;
+            --accent-soft: #edebff;
+            --green: #0f9d6e;
+            --radius: 18px;
+            --shadow: 0 10px 30px rgba(17, 19, 32, .07);
+            --shadow-lg: 0 20px 60px rgba(17, 19, 32, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* ---------- Nav ---------- */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(246, 247, 251, .82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            height: 66px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -.02em;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .logo {
+            display: grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #5a4bff, #9b6bff);
+            color: #fff;
+            font-size: .8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 500;
+            transition: color .18s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(17, 19, 32, .18);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: .85rem;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            border-color: var(--line);
+        }
+
+        .btn-ghost:hover {
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 92px 0 76px;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -220px 0 auto 0;
+            height: 520px;
+            background:
+                radial-gradient(600px 320px at 30% 40%, rgba(90, 75, 255, .16), transparent 70%),
+                radial-gradient(520px 300px at 72% 25%, rgba(155, 107, 255, .16), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .wrap {
+            position: relative;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.9rem);
+            line-height: 1.08;
+            letter-spacing: -.035em;
+            margin: 22px 0 18px;
+            font-weight: 800;
+        }
+
+        .grad {
+            background: linear-gradient(100deg, #5a4bff 10%, #a55bff 55%, #ff6ba8 95%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .lead {
+            max-width: 660px;
+            margin: 0 auto 32px;
+            font-size: clamp(1rem, 2.1vw, 1.13rem);
+            color: var(--muted);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        .section {
+            padding: 78px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 44px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+            letter-spacing: -.03em;
+            line-height: 1.2;
+            margin: 0 0 12px;
+            font-weight: 800;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* ---------- Tabs ---------- */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid var(--line);
+            font: inherit;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--muted);
+            transition: all .18s ease;
+        }
+
+        .tab:hover {
+            color: var(--ink);
+            border-color: #d6d9e6;
+        }
+
+        .tab.is-active {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink);
+            box-shadow: 0 10px 24px rgba(17, 19, 32, .18);
+        }
+
+        .tab .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: .5;
+        }
+
+        .tab.is-active .dot {
+            opacity: 1;
+        }
+
+        /* ---------- Panel ---------- */
+        .panel[hidden] {
+            display: none;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 26px;
+            animation: fade .28s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .p-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            flex: none;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 800;
+            font-size: .95rem;
+            letter-spacing: -.02em;
+        }
+
+        .panel-head h3 {
+            margin: 0;
+            font-size: 1.12rem;
+            letter-spacing: -.02em;
+        }
+
+        .p-meta {
+            margin: 2px 0 0;
+            font-size: .86rem;
+            color: var(--muted);
+        }
+
+        .p-count {
+            margin-left: auto;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .03em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            padding: 6px 13px;
+            border-radius: 999px;
+        }
+
+        .compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .copy-card {
+            border-radius: 14px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            background: #fcfcfe;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .copy-card.after {
+            background: #fbfaff;
+            border-color: #dcd7ff;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            min-height: 28px;
+        }
+
+        .tag {
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+
+        .tag-before {
+            background: #eceef4;
+            color: #7a8095;
+        }
+
+        .tag-after {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .copy-btn {
+            margin-left: auto;
+            cursor: pointer;
+            font: inherit;
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: .03em;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid #dcd7ff;
+            transition: all .16s ease;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .copy-text {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: .92rem;
+            line-height: 1.7;
+            margin: 0;
+            flex: 1;
+        }
+
+        .copy-card.before .copy-text {
+            color: #868b9c;
+        }
+
+        .notes {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 22px 0 0;
+            padding: 0;
+        }
+
+        .notes li {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--green);
+            background: #eaf8f2;
+            border: 1px solid #cfeee1;
+            padding: 6px 13px;
+            border-radius: 999px;
+        }
+
+        /* ---------- Steps ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow);
+        }
+
+        .step-num {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 800;
+            font-size: .9rem;
+            margin-bottom: 16px;
+        }
+
+        .step h3 {
+            margin: 0 0 8px;
+            font-size: 1.03rem;
+            letter-spacing: -.02em;
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        /* ---------- Features ---------- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature .ico {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+        }
+
+        .feature h3 {
+            margin: 0 0 6px;
+            font-size: .99rem;
+            letter-spacing: -.02em;
+        }
+
+        .feature p {
+            margin: 0;
+            font-size: .89rem;
+            color: var(--muted);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: var(--ink);
+            color: #c6c9d6;
+            margin-top: 40px;
+            padding: 46px 0 34px;
+        }
+
+        .foot-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer .brand {
+            color: #fff;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: .85rem;
+        }
+
+        .foot-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .foot-links a {
+            color: #c6c9d6;
+            text-decoration: none;
+            font-size: .85rem;
+        }
+
+        .foot-links a:hover {
+            color: #fff;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+
+            .compare,
+            .steps,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 66px 0 56px;
+            }
+
+            .section {
+                padding: 58px 0;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .p-count {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======= NAV ======= -->
+    <header class="nav">
+        <div class="wrap nav-inner">
+            <a class="brand" href="#top"><span class="logo">◆</span> Reframe</a>
+            <nav class="nav-links">
+                <a href="#platforms">Platforms</a>
+                <a href="#how">How it works</a>
+                <a href="#features">Features</a>
+            </nav>
+            <a class="btn btn-sm" href="#platforms">Try the demo</a>
+        </div>
+    </header>
+
+    <!-- ======= HERO ======= -->
+    <section class="hero" id="top">
+        <div class="wrap">
+            <span class="pill">AI Copy Optimization</span>
+            <h1>One draft.<br><span class="grad">Every platform's voice.</span></h1>
+            <p class="lead">
+                Reframe rewrites your copy for the tone, length and rhythm of each platform —
+                so the same message lands on LinkedIn, X, Instagram, TikTok and email
+                without a single rewrite from scratch.
+            </p>
+            <div class="hero-cta">
+                <a class="btn" href="#platforms">See platform examples</a>
+                <a class="btn btn-ghost" href="#how">How it works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= PLATFORM DEMO ======= -->
+    <section class="section" id="platforms">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>The same idea, five different voices</h2>
+                <p>Pick a platform to see how one generic draft is optimized for its native style.</p>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Platforms">
+                <button class="tab is-active" role="tab" aria-selected="true" data-platform="linkedin"><span
+                        class="dot"></span>LinkedIn</button>
+                <button class="tab" role="tab" aria-selected="false" data-platform="x"><span class="dot"></span>X /
+                    Twitter</button>
+                <button class="tab" role="tab" aria-selected="false" data-platform="instagram"><span
+                        class="dot"></span>Instagram</button>
+                <button class="tab" role="tab" aria-selected="false" data-platform="tiktok"><span
+                        class="dot"></span>TikTok</button>
+                <button class="tab" role="tab" aria-selected="false" data-platform="email"><span
+                        class="dot"></span>Email</button>
+            </div>
+
+            <!-- ---- LinkedIn ---- -->
+            <article class="panel" data-platform="linkedin" role="tabpanel">
+                <div class="panel-head">
+                    <div class="p-icon">in</div>
+                    <div>
+                        <h3>LinkedIn</h3>
+                        <p class="p-meta">Professional · insight-led · short paragraphs</p>
+                    </div>
+                    <span class="p-count"></span>
+                </div>
+
+                <div class="compare">
+                    <div class="copy-card before">
+                        <div class="card-top"><span class="tag tag-before">Generic draft</span></div>
+                        <p class="copy-text">We launched an AI writing tool. It rewrites your copy for different social
+                            media platforms. It's fast and easy to use. Try it today.</p>
+                    </div>
+                    <div class="copy-card after">
+                        <div class="card-top"><span class="tag tag-after">Optimized</span><button
+                                class="copy-btn">Copy</button></div>
+                        <p class="copy-text">Most teams don't have a writing problem.
+
+                            They have a rewriting problem.
+
+                            One idea has to work as a LinkedIn post, a 280-character tweet, a 30-second script and a
+                            subject line that survives the inbox.
+
+                            We built Reframe to handle that second job: turning one piece of copy into every format your
+                            team already needs.
+
+                            Same message. Right tone. Every platform.
+
+                            What did you rewrite from scratch this week?</p>
+                    </div>
+                </div>
+
+                <ul class="notes">
+                    <li>Hook line before the insight</li>
+                    <li>Two-line paragraphs</li>
+                    <li>Question CTA to drive comments</li>
+                </ul>
+            </article>
+
+            <!-- ---- X ---- -->
+            <article class="panel" data-platform="x" role="tabpanel" hidden>
+                <div class="panel-head">
+                    <div class="p-icon">X</div>
+                    <div>
+                        <h3>X / Twitter</h3>
+                        <p class="p-meta">Punchy · under 280 characters · no fluff</p>
+                    </div>
+                    <span class="p-count"></span>
+                </div>
+
+                <div class="compare">
+                    <div class="copy-card before">
+                        <div class="card-top"><span class="tag tag-before">Generic draft</span></div>
+                        <p class="copy-text">We launched an AI writing tool. It rewrites your copy for different social
+                            media platforms. It's fast and easy to use. Try it today.</p>
+                    </div>
+                    <div class="copy-card after">
+                        <div class="card-top"><span class="tag tag-after">Optimized</span><button
+                                class="copy-btn">Copy</button></div>
+                        <p class="copy-text">One idea.
+                            Five platforms.
+                            Zero rewrites.
+
+                            Reframe turns a single draft into platform-native copy — tone, length and hashtags included.
+
+                            Free while in beta → refra.me</p>
+                    </div>
+                </div>
+
+                <ul class="notes">
+                    <li>Fits in one tweet</li>
+                    <li>One idea per line</li>
+                    <li>Single clear CTA, no hashtag clutter</li>
+                </ul>
+            </article>
+
+            <!-- ---- Instagram ---- -->
+            <article class="panel" data-platform="instagram" role="tabpanel" hidden>
+                <div class="panel-head">
+                    <div class="p-icon">ig</div>
+                    <div>
+                        <h3>Instagram</h3>
+                        <p class="p-meta">Human · emoji & line breaks · hashtag block</p>
+                    </div>
+                    <span class="p-count"></span>
+                </div>
+
+                <div class="compare">
+                    <div class="copy-card before">
+                        <div class="card-top"><span class="tag tag-before">Generic draft</span></div>
+                        <p class="copy-text">We launched an AI writing tool. It rewrites your copy for different social
+                            media platforms. It's fast and easy to use. Try it today.</p>
+                    </div>
+                    <div class="copy-card after">
+                        <div class="card-top"><span class="tag tag-after">Optimized</span><button
+                                class="copy-btn">Copy</button></div>
+                        <p class="copy-text">POV: you wrote one caption and now it has to work everywhere 😮‍💨
+
+                            LinkedIn wants insight.
+                            X wants punch.
+                            Instagram wants a story.
+                            TikTok wants the hook in two seconds.
+
+                            Reframe takes your one draft and rewrites it for each one — same message, right tone, zero
+                            blank pages.
+
+                            Save this for your next launch 📌
+
+                            #copywriting #contentstrategy #socialmediamarketing #aitools #creators</p>
+                    </div>
+                </div>
+
+                <ul class="notes">
+                    <li>Emotional hook in the first line</li>
+                    <li>Short lines built for scrolling</li>
+                    <li>3–5 focused hashtags, not 30</li>
+                </ul>
+            </article>
+
+            <!-- ---- TikTok ---- -->
+            <article class="panel" data-platform="tiktok" role="tabpanel" hidden>
+                <div class="panel-head">
+                    <div class="p-icon">tt</div>
+                    <div>
+                        <h3>TikTok</h3>
+                        <p class="p-meta">Spoken-word rhythm · 2-second hook · on-screen cues</p>
+                    </div>
+                    <span class="p-count"></span>
+                </div>
+
+                <div class="compare">
+                    <div class="copy-card before">
+                        <div class="card-top"><span class="tag tag-before">Generic draft</span></div>
+                        <p class="copy-text">We launched an AI writing tool. It rewrites your copy for different social
+                            media platforms. It's fast and easy to use. Try it today.</p>
+                    </div>
+                    <div class="copy-card after">
+                        <div class="card-top"><span class="tag tag-after">Optimized</span><button
+                                class="copy-btn">Copy</button></div>
+                        <p class="copy-text">HOOK (0–2s): "You're writing the same post five times. Stop."
+
+                            BODY (3–15s): "Paste one draft. Pick a platform. Reframe rewrites it — tone, length,
+                            hashtags, all of it. Five platforms, one source of truth."
+
+                            CTA (16–20s): "Link in bio — free while it's in beta."
+
+                            On-screen text: 1 draft → 5 platforms</p>
+                    </div>
+                </div>
+
+                <ul class="notes">
+                    <li>Hook lands inside 2 seconds</li>
+                    <li>Written to be said out loud</li>
+                    <li>Explicit on-screen text cues</li>
+                </ul>
+            </article>
+
+            <!-- ---- Email ---- -->
+            <article class="panel" data-platform="email" role="tabpanel" hidden>
+                <div class="panel-head">
+                    <div class="p-icon">@</div>
+                    <div>
+                        <h3>Email</h3>
+                        <p class="p-meta">Subject + preview · scannable body · one CTA</p>
+                    </div>
+                    <span class="p-count"></span>
+                </div>
+
+                <div class="compare">
+                    <div class="copy-card before">
+                        <div class="card-top"><span class="tag tag-before">Generic draft</span></div>
+                        <p class="copy-text">We launched an AI writing tool. It rewrites your copy for different social
+                            media platforms. It's fast and easy to use. Try it today.</p>
+                    </div>
+                    <div class="copy-card after">
+                        <div class="card-top"><span class="tag tag-after">Optimized</span><button
+                                class="copy-btn">Copy</button></div>
+                        <p class="copy-text">Subject: Your copy, before and after Reframe
+                            Preview: One draft → five platforms in under a minute.
+
+                            Hi [First name],
+
+                            Quick question: how many times did you rewrite your last announcement?
+
+                            Most teams write it once — then rewrite it for LinkedIn, X, the newsletter and the landing
+                            page. Four tones, four lengths, four blank pages.
+
+                            Reframe does that part for you. Paste one draft, choose a platform, and get copy that reads
+                            like it was written there from the start.
+
+                            Try it free → reframe.app/beta
+
+                            — The Reframe team</p>
+                    </div>
+                </div>
+
+                <ul class="notes">
+                    <li>Subject and preview optimized together</li>
+                    <li>Two-sentence paragraphs</li>
+                    <li>Exactly one call to action</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- ======= HOW IT WORKS ======= -->
+    <section class="section" id="how">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>How it works</h2>
+                <p>Three steps from a rough draft to copy that sounds native to the platform.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>Paste your draft</h3>
+                    <p>Drop in a paragraph, a product note or a rough idea. No prompting expertise required.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>Choose a platform</h3>
+                    <p>Reframe applies that platform's rules — length, structure, tone and formatting conventions.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>Copy and post</h3>
+                    <p>Get a ready-to-publish version with hooks, CTAs and hashtags already in place.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= FEATURES ======= -->
+    <section class="section" id="features">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Built for teams who post everywhere</h2>
+                <p>Every rewrite is tuned on the details that actually change how a post performs.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="ico">🎚</div>
+                    <h3>Tone matching</h3>
+                    <p>Formal for LinkedIn, conversational for Instagram, direct for X — from one input.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico">📏</div>
+                    <h3>Length control</h3>
+                    <p>Character limits, preview cut-offs and thread structures handled automatically.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico">🪝</div>
+                    <h3>Hook rewriting</h3>
+                    <p>The first line is rewritten for each feed, because that's what decides the scroll.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico">#</div>
+                    <h3>Hashtag suggestions</h3>
+                    <p>Relevant, platform-appropriate tags — a focused block on Instagram, none on X.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico">🎯</div>
+                    <h3>CTA variants</h3>
+                    <p>Comment prompt, link click, save or share — matched to the platform's behavior.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico">🧠</div>
+                    <h3>Brand voice memory</h3>
+                    <p>Save your tone rules once and every rewrite stays consistent with your brand.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= FOOTER ======= -->
+    <footer>
+        <div class="wrap foot-inner">
+            <a class="brand" href="#top"><span class="logo">◆</span> Reframe</a>
+            <p>AI copy optimization for every platform. Demo page — all examples are illustrative.</p>
+            <div class="foot-links">
+                <a href="#platforms">Platforms</a>
+                <a href="#how">How it works</a>
+                <a href="#features">Features</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ---------- Platform tabs ---------- */
+        const tabs = document.querySelectorAll('.tab');
+        const panels = document.querySelectorAll('.panel');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.platform;
+
+                tabs.forEach(t => {
+                    const active = t === tab;
+                    t.classList.toggle('is-active', active);
+                    t.setAttribute('aria-selected', String(active));
+                });
+
+                panels.forEach(p => {
+                    p.hidden = p.dataset.platform !== target;
+                });
+            });
+        });
+
+        /* ---------- Character counters ---------- */
+        document.querySelectorAll('.panel').forEach(panel => {
+            const text = panel.querySelector('.after .copy-text');
+            const counter = panel.querySelector('.p-count');
+            if (text && counter) {
+                const len = text.textContent.trim().length;
+                counter.textContent = len.toLocaleString('en-US') + ' characters';
+            }
+        });
+
+        /* ---------- Copy buttons ---------- */
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const card = btn.closest('.copy-card');
+                const text = card.querySelector('.copy-text').textContent.trim();
+                const original = btn.textContent;
+
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    btn.textContent = 'Copied ✓';
+                } catch (err) {
+                    btn.textContent = 'Press Ctrl+C';
+                }
+
+                setTimeout(() => { btn.textContent = original; }, 1600);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
